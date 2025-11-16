@@ -14,6 +14,12 @@
             display: block;
             margin-bottom: 15px;
         }
+        .gallery img {
+            max-width: 230px;
+            border-radius: 6px;
+            margin-right: 10px;
+            display: inline-block;
+        }
         .back { 
             margin-top: 20px; 
             display: inline-block; 
@@ -40,6 +46,16 @@
     @else
         <p>Tidak ada foto tersedia</p>
     @endif
+
+    <h3>Foto View</h3>
+    <div class="gallery">
+        @foreach(range(1,5) as $i)
+            @php $field = "foto_view$i"; @endphp
+            @if($gunung->$field)
+                <img src="{{ asset('storage/'.$gunung->$field) }}" alt="View {{ $i }}">
+            @endif
+        @endforeach
+    </div>
 
     <div class="info"><span class="label">Deskripsi:</span> {{ $gunung->deskripsi ?? '-' }}</div>
     <div class="info"><span class="label">Tips:</span> {{ $gunung->tips ?? '-' }}</div>

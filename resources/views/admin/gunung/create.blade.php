@@ -3,9 +3,8 @@
 <head>
     <title>Tambah Gunung</title>
     <style>
-        /* Tambahkan sedikit styling agar form lebih rapi */
         body {
-            font-family: Arial, sans‑serif;
+            font-family: Arial, sans-serif;
             margin: 20px;
         }
         label {
@@ -60,19 +59,34 @@
         <textarea name="tips" rows="3" required>{{ old('tips') }}</textarea>
 
         <label>Cuaca (opsional):</label>
-        <input type="text" name="cuaca" placeholder="Contoh: Cerah, berawan, hujan ringan" value="{{ old('cuaca') }}">
+        <input type="text" name="cuaca" value="{{ old('cuaca') }}">
 
         <label>Estimasi Waktu Pendakian:</label>
-        <input type="text" name="estimasi_pendakian" placeholder="Contoh: 5 jam 30 menit" value="{{ old('estimasi_pendakian') }}" required>
+        <input type="text" name="estimasi_pendakian" value="{{ old('estimasi_pendakian') }}" required>
 
         <label>Latitude:</label>
-        <input type="text" name="latitude" value="{{ old('latitude', '-6.5908') }}" placeholder="Contoh: -6.5908">
+        <input type="text" name="latitude" value="{{ old('latitude', '-6.5908') }}">
 
         <label>Longitude:</label>
-        <input type="text" name="longitude" value="{{ old('longitude', '107.2206') }}" placeholder="Contoh: 107.2206">
+        <input type="text" name="longitude" value="{{ old('longitude', '107.2206') }}">
 
         <label>Foto Gunung:</label>
         <input type="file" name="foto">
+
+        <label>Foto View 1:</label>
+        <input type="file" name="foto_view1">
+
+        <label>Foto View 2:</label>
+        <input type="file" name="foto_view2">
+
+        <label>Foto View 3:</label>
+        <input type="file" name="foto_view3">
+
+        <label>Foto View 4:</label>
+        <input type="file" name="foto_view4">
+
+        <label>Foto View 5:</label>
+        <input type="file" name="foto_view5">
 
         <div class="button-group">
             <button type="submit">Simpan</button>

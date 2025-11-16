@@ -17,7 +17,12 @@ class Gunung extends Model
     'foto',
     'latitude',
     'longitude',
-    'cuaca' 
+    'cuaca',
+    'foto_view1',
+    'foto_view2',
+    'foto_view3',
+    'foto_view4',
+    'foto_view5',
 ];
 
 }

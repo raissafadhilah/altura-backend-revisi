@@ -1,4 +1,3 @@
-<!-- resources/views/admin/gunung/edit.blade.php -->
 <!DOCTYPE html>
 <html>
 <head>
@@ -34,8 +33,12 @@
         button:hover {
             background-color: #125aa2;
         }
-        .current-photo {
+        .current-photo img {
             margin-top: 5px;
+            border-radius: 6px;
+        }
+        .current-photo {
+            margin-bottom: 10px;
         }
         .error {
             color: red;
@@ -45,7 +48,6 @@
 <body>
     <h2>Edit Gunung: {{ $gunung->nama_gunung }}</h2>
 
-    <!-- Menampilkan error validasi -->
     @if ($errors->any())
         <div class="error">
             <ul>
@@ -56,7 +58,6 @@
         </div>
     @endif
 
-    <!-- Form update -->
     <form action="{{ route('admin.gunung.update', $gunung->id) }}" method="POST" enctype="multipart/form-data">
         @csrf
         @method('PUT')
@@ -71,22 +72,38 @@
         <textarea name="tips" rows="3">{{ old('tips', $gunung->tips) }}</textarea>
 
         <label>Latitude</label>
-        <input type="text" name="latitude" value="{{ old('latitude', $gunung->latitude) }}" placeholder="-6.790258">
+        <input type="text" name="latitude" value="{{ old('latitude', $gunung->latitude) }}">
 
         <label>Longitude</label>
-        <input type="text" name="longitude" value="{{ old('longitude', $gunung->longitude) }}" placeholder="106.981339">
+        <input type="text" name="longitude" value="{{ old('longitude', $gunung->longitude) }}">
 
         <label>Estimasi Pendakian</label>
-        <input type="text" name="estimasi_pendakian" value="{{ old('estimasi_pendakian', $gunung->estimasi_pendakian) }}" placeholder="1 jam 20 menit">
+        <input type="text" name="estimasi_pendakian" value="{{ old('estimasi_pendakian', $gunung->estimasi_pendakian) }}">
 
-        <label>Foto</label>
+        <!-- Foto utama -->
+        <label>Foto Gunung</label>
         <input type="file" name="foto">
         @if($gunung->foto)
             <div class="current-photo">
                 <p>Foto Saat Ini:</p>
-                <img src="{{ asset('storage/'.$gunung->foto) }}" width="150" alt="Foto Gunung">
+                <img src="{{ asset('storage/'.$gunung->foto) }}" width="150">
             </div>
         @endif
+
+        <!-- 5 Foto View -->
+        @foreach(range(1,5) as $i)
+            @php $field = "foto_view".$i; @endphp
+
+            <label>Foto View {{ $i }}</label>
+            <input type="file" name="foto_view{{ $i }}">
+
+            @if($gunung->$field)
+                <div class="current-photo">
+                    <p>Foto View {{ $i }} Saat Ini:</p>
+                    <img src="{{ asset('storage/'.$gunung->$field) }}" width="150">
+                </div>
+            @endif
+        @endforeach
 
         <button type="submit">Update</button>
     </form>
